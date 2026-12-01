@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Raw MOI downloads include the name of each temple's responsible person (負責人).
+# They are re-downloadable with `npm run crawl:base`, so they are kept out of the repo.
+scraper/raw/poi/
+
+# Python / OS / editor noise
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# Local environment files
+.env
+.env.*

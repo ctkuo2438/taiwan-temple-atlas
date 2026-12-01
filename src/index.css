@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Viewports tall enough to keep the county map pinned beside its list without shrinking it */
+@custom-variant tall (@media (min-height: 800px));
+
+@layer base {
+  :root {
+    --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Noto Serif TC', Georgia, serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf6ef;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(196, 69, 54, 0.06) 0%, transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(201, 152, 70, 0.08) 0%, transparent 42%);
+    color: #2c221e;
+  }
+}
+
+.font-serif-tc {
+  font-family: var(--font-serif);
+}
+
+/* Base map regions: smooth color & focus dimming */
+.map-base-path {
+  transition:
+    fill 180ms ease,
+    opacity 180ms ease,
+    stroke 180ms ease;
+}
+
+/* Stationary invisible hit target so hover NEVER flickers.
+   The browser focus ring would outline the shape's bounding box (a large blue rectangle);
+   keyboard focus is shown with the same lifted highlight as hover instead. */
+.map-hit-target {
+  cursor: pointer;
+  fill: transparent;
+  stroke: transparent;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Elevated highlight overlay (pointer-events: none -> zero jitter!) */
+@keyframes regionLiftIn {
+  from {
+    opacity: 0.7;
+    transform: translateY(0px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.map-highlight-lift {
+  pointer-events: none;
+  animation: regionLiftIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 8px 10px rgba(74, 32, 18, 0.24)) drop-shadow(0 2px 4px rgba(185, 58, 38, 0.22));
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 118, 86, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 118, 86, 0.5);
+}
