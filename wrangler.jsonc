@@ -1,0 +1,11 @@
+// Cloudflare Workers deployment: a purely static site (no Worker script), served from the
+// Vite build output. Static asset requests are free and unlimited on all plans.
+{
+  "name": "taiwan-temple-atlas",
+  "compatibility_date": "2026-10-01",
+  // Serve on <name>.<account-subdomain>.workers.dev
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
